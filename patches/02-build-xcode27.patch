@@ -1,0 +1,704 @@
+diff --git a/core-xprojects/Mozjpeg/Mozjpeg.xcodeproj/project.pbxproj b/core-xprojects/Mozjpeg/Mozjpeg.xcodeproj/project.pbxproj
+index e2c83a7..8b7cf9c 100644
+--- a/core-xprojects/Mozjpeg/Mozjpeg.xcodeproj/project.pbxproj
++++ b/core-xprojects/Mozjpeg/Mozjpeg.xcodeproj/project.pbxproj
+@@ -229,7 +229,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -265,7 +265,7 @@
+ 					"$(PROJECT_DIR)/build",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.Mozjpeg;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+@@ -320,7 +320,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -355,7 +355,7 @@
+ 					"$(PROJECT_DIR)/build",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.Mozjpeg;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+ 				PROVISIONING_PROFILE_SPECIFIER = "";
+diff --git a/core-xprojects/OpenH264/OpenH264.xcodeproj/project.pbxproj b/core-xprojects/OpenH264/OpenH264.xcodeproj/project.pbxproj
+index c67b034..ba7159a 100644
+--- a/core-xprojects/OpenH264/OpenH264.xcodeproj/project.pbxproj
++++ b/core-xprojects/OpenH264/OpenH264.xcodeproj/project.pbxproj
+@@ -221,7 +221,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -279,7 +279,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -315,7 +315,7 @@
+ 					"$(PROJECT_DIR)/build/webrtc",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				OTHER_CFLAGS = "";
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.webrtc;
+@@ -350,7 +350,7 @@
+ 					"$(PROJECT_DIR)/build/webrtc",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				OTHER_CFLAGS = "";
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.webrtc;
+diff --git a/core-xprojects/Stripe/Stripe.xcodeproj/project.pbxproj b/core-xprojects/Stripe/Stripe.xcodeproj/project.pbxproj
+index 42b387d..4e2a8c7 100644
+--- a/core-xprojects/Stripe/Stripe.xcodeproj/project.pbxproj
++++ b/core-xprojects/Stripe/Stripe.xcodeproj/project.pbxproj
+@@ -444,7 +444,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -500,7 +500,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -605,7 +605,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -685,7 +685,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -765,7 +765,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -851,7 +851,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+diff --git a/core-xprojects/dav1d/dav1d.xcodeproj/project.pbxproj b/core-xprojects/dav1d/dav1d.xcodeproj/project.pbxproj
+index d8148db..b4a9a63 100644
+--- a/core-xprojects/dav1d/dav1d.xcodeproj/project.pbxproj
++++ b/core-xprojects/dav1d/dav1d.xcodeproj/project.pbxproj
+@@ -224,7 +224,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -259,7 +259,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = dav1d;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+@@ -316,7 +316,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -350,7 +350,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = dav1d;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+diff --git a/core-xprojects/ffmpeg/ffmpeg.xcodeproj/project.pbxproj b/core-xprojects/ffmpeg/ffmpeg.xcodeproj/project.pbxproj
+index ca7e534..357840f 100644
+--- a/core-xprojects/ffmpeg/ffmpeg.xcodeproj/project.pbxproj
++++ b/core-xprojects/ffmpeg/ffmpeg.xcodeproj/project.pbxproj
+@@ -235,7 +235,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -271,7 +271,7 @@
+ 					"$(PROJECT_DIR)/build/ffmpeg/lib",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.ffmpeg;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+@@ -326,7 +326,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -361,7 +361,7 @@
+ 					"$(PROJECT_DIR)/build/ffmpeg/lib",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.ffmpeg;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+diff --git a/core-xprojects/libopus/libopus.xcodeproj/project.pbxproj b/core-xprojects/libopus/libopus.xcodeproj/project.pbxproj
+index 6eba327..40daeff 100644
+--- a/core-xprojects/libopus/libopus.xcodeproj/project.pbxproj
++++ b/core-xprojects/libopus/libopus.xcodeproj/project.pbxproj
+@@ -221,7 +221,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -256,7 +256,7 @@
+ 					"$(PROJECT_DIR)/build/libopus/lib",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.libopus;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+@@ -311,7 +311,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -345,7 +345,7 @@
+ 					"$(PROJECT_DIR)/build/libopus/lib",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.libopus;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+diff --git a/core-xprojects/libvpx/libvpx.xcodeproj/project.pbxproj b/core-xprojects/libvpx/libvpx.xcodeproj/project.pbxproj
+index 6c8215a..1ec712d 100644
+--- a/core-xprojects/libvpx/libvpx.xcodeproj/project.pbxproj
++++ b/core-xprojects/libvpx/libvpx.xcodeproj/project.pbxproj
+@@ -226,7 +226,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -266,7 +266,7 @@
+ 					"$(PROJECT_DIR)/build/arm64/_dist/lib",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = libvpx;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+@@ -323,7 +323,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -362,7 +362,7 @@
+ 					"$(PROJECT_DIR)/build/arm64/_dist/lib",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = libvpx;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+diff --git a/core-xprojects/libwebp/libwebp.xcodeproj/project.pbxproj b/core-xprojects/libwebp/libwebp.xcodeproj/project.pbxproj
+index 2e210b1..2bd5982 100644
+--- a/core-xprojects/libwebp/libwebp.xcodeproj/project.pbxproj
++++ b/core-xprojects/libwebp/libwebp.xcodeproj/project.pbxproj
+@@ -226,7 +226,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -262,7 +262,7 @@
+ 					"$(PROJECT_DIR)/build/libwebp/lib",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.google.libwebp;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+@@ -317,7 +317,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -352,7 +352,7 @@
+ 					"$(PROJECT_DIR)/build/libwebp/lib",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.google.libwebp;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+diff --git a/core-xprojects/mtproto-engine/MTProtoEngine.xcodeproj/project.pbxproj b/core-xprojects/mtproto-engine/MTProtoEngine.xcodeproj/project.pbxproj
+index bd5b439..392ef3b 100644
+--- a/core-xprojects/mtproto-engine/MTProtoEngine.xcodeproj/project.pbxproj
++++ b/core-xprojects/mtproto-engine/MTProtoEngine.xcodeproj/project.pbxproj
+@@ -193,7 +193,7 @@
+ 				GCC_WARN_UNDECLARED_SELECTOR = YES;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				SDKROOT = macosx;
+ 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+@@ -232,7 +232,7 @@
+ 				GCC_WARN_UNDECLARED_SELECTOR = YES;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				SDKROOT = macosx;
+ 				SWIFT_COMPILATION_MODE = wholemodule;
+ 				SWIFT_OPTIMIZATION_LEVEL = "-O";
+@@ -262,7 +262,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = MTProtoEngine;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+@@ -293,7 +293,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = MTProtoEngine;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+diff --git a/core-xprojects/openssl/OpenSSLEncryption.xcodeproj/project.pbxproj b/core-xprojects/openssl/OpenSSLEncryption.xcodeproj/project.pbxproj
+index ae50888..4fcd31e 100644
+--- a/core-xprojects/openssl/OpenSSLEncryption.xcodeproj/project.pbxproj
++++ b/core-xprojects/openssl/OpenSSLEncryption.xcodeproj/project.pbxproj
+@@ -247,7 +247,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -285,7 +285,7 @@
+ 				);
+ 				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/build/openssl/lib";
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.OpenSSLEncryption;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+ 				SKIP_INSTALL = YES;
+@@ -338,7 +338,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -374,7 +374,7 @@
+ 				);
+ 				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/build/openssl/lib";
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.OpenSSLEncryption;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+ 				SKIP_INSTALL = YES;
+diff --git a/core-xprojects/rnnoise/rnnoise.xcodeproj/project.pbxproj b/core-xprojects/rnnoise/rnnoise.xcodeproj/project.pbxproj
+index feaa411..8a8d98b 100644
+--- a/core-xprojects/rnnoise/rnnoise.xcodeproj/project.pbxproj
++++ b/core-xprojects/rnnoise/rnnoise.xcodeproj/project.pbxproj
+@@ -282,7 +282,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 11.0;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -338,7 +338,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 11.0;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -503,7 +503,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 11.0;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -611,7 +611,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 11.0;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -718,7 +718,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 11.0;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -825,7 +825,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 11.0;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+diff --git a/core-xprojects/tde2e/tde2e.xcodeproj/project.pbxproj b/core-xprojects/tde2e/tde2e.xcodeproj/project.pbxproj
+index 8812ed7..48e6b3f 100644
+--- a/core-xprojects/tde2e/tde2e.xcodeproj/project.pbxproj
++++ b/core-xprojects/tde2e/tde2e.xcodeproj/project.pbxproj
+@@ -224,7 +224,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -259,7 +259,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = tde2e;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+@@ -316,7 +316,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -350,7 +350,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = tde2e;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+diff --git a/core-xprojects/wallet-engine/WalletEngine.xcodeproj/project.pbxproj b/core-xprojects/wallet-engine/WalletEngine.xcodeproj/project.pbxproj
+index 1d3ca59..c5a4486 100644
+--- a/core-xprojects/wallet-engine/WalletEngine.xcodeproj/project.pbxproj
++++ b/core-xprojects/wallet-engine/WalletEngine.xcodeproj/project.pbxproj
+@@ -193,7 +193,7 @@
+ 				GCC_WARN_UNDECLARED_SELECTOR = YES;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				SDKROOT = macosx;
+ 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+@@ -232,7 +232,7 @@
+ 				GCC_WARN_UNDECLARED_SELECTOR = YES;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				SDKROOT = macosx;
+ 				SWIFT_COMPILATION_MODE = wholemodule;
+ 				SWIFT_OPTIMIZATION_LEVEL = "-O";
+@@ -262,7 +262,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 11.0;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = WalletEngine;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+@@ -293,7 +293,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 11.0;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				PRODUCT_BUNDLE_IDENTIFIER = WalletEngine;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+diff --git a/core-xprojects/webrtc/webrtc.xcodeproj/project.pbxproj b/core-xprojects/webrtc/webrtc.xcodeproj/project.pbxproj
+index f7e8654..3abc2f0 100644
+--- a/core-xprojects/webrtc/webrtc.xcodeproj/project.pbxproj
++++ b/core-xprojects/webrtc/webrtc.xcodeproj/project.pbxproj
+@@ -227,7 +227,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -285,7 +285,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -321,7 +321,7 @@
+ 					"$(PROJECT_DIR)/build/webrtc",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				OTHER_CFLAGS = "";
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.webrtc;
+@@ -356,7 +356,7 @@
+ 					"$(PROJECT_DIR)/build/webrtc",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = NO;
+ 				OTHER_CFLAGS = "";
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.webrtc;
+diff --git a/packages/CallVideoLayer/Package.swift b/packages/CallVideoLayer/Package.swift
+index 72cd7e7..ce989d0 100644
+--- a/packages/CallVideoLayer/Package.swift
++++ b/packages/CallVideoLayer/Package.swift
+@@ -33,7 +33,6 @@ let package = Package(
+                            .product(name: "TgVoipWebrtc", package: "TgVoipWebrtc", condition: nil),
+                            .product(name: "TelegramVoip", package: "TelegramVoip", condition: nil),
+                            .product(name: "YuvConversion", package: "YuvConversion", condition: nil)],
+-            path: "Sources/",
+-            resources: [.copy("CallScreenShaders.metal")])
++            path: "Sources/")
+     ]
+ )
+diff --git a/packages/DustLayer/Package.swift b/packages/DustLayer/Package.swift
+index 4bd66bd..4f95990 100644
+--- a/packages/DustLayer/Package.swift
++++ b/packages/DustLayer/Package.swift
+@@ -29,9 +29,6 @@ let package = Package(
+                            .product(name: "MetalEngine", package: "MetalEngine", condition: nil),
+                            .product(name: "TGUIKit", package: "TGUIKit", condition: nil),
+                            .product(name: "TelegramTheme", package: "TelegramTheme", condition: nil)],
+-            path: "Sources/",
+-            resources: [.copy("DustEffectShaders.metal"),
+-                        .copy("loki_header.metal"),
+-                        .copy("loki.metal")])
++            path: "Sources/")
+     ]
+ )
+diff --git a/submodules/CodeSyntax/CodeSyntax/CodeSyntax.xcodeproj/project.pbxproj b/submodules/CodeSyntax/CodeSyntax/CodeSyntax.xcodeproj/project.pbxproj
+index b8aed5d..134f726 100644
+--- a/submodules/CodeSyntax/CodeSyntax/CodeSyntax.xcodeproj/project.pbxproj
++++ b/submodules/CodeSyntax/CodeSyntax/CodeSyntax.xcodeproj/project.pbxproj
+@@ -274,7 +274,7 @@
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -334,7 +334,7 @@
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -369,7 +369,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MARKETING_VERSION = 1.0;
+ 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
+ 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu17 gnu++20";
+@@ -407,7 +407,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MARKETING_VERSION = 1.0;
+ 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
+ 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu17 gnu++20";
+diff --git a/submodules/RLottie_Xcode/RLottie_Xcode.xcodeproj/project.pbxproj b/submodules/RLottie_Xcode/RLottie_Xcode.xcodeproj/project.pbxproj
+index df7e118..6c82780 100644
+--- a/submodules/RLottie_Xcode/RLottie_Xcode.xcodeproj/project.pbxproj
++++ b/submodules/RLottie_Xcode/RLottie_Xcode.xcodeproj/project.pbxproj
+@@ -728,7 +728,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -760,7 +760,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				OTHER_LDFLAGS = "-Wno-implicit-int-conversion";
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.RLottie;
+ 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+@@ -815,7 +815,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.11;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+ 				SDKROOT = macosx;
+@@ -848,7 +848,7 @@
+ 					"@loader_path/Frameworks",
+ 				);
+ 				MACH_O_TYPE = staticlib;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				OTHER_LDFLAGS = "-Wno-implicit-int-conversion";
+ 				PRODUCT_BUNDLE_IDENTIFIER = org.telegram.RLottie;

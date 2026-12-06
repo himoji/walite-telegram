@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#5b6670"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="360" fill="#ffffff"/>
+
+  <rect x="30" y="40" width="200" height="56" rx="6" fill="#f4f6f8" stroke="#8a96a3" stroke-width="1.5"/>
+  <text x="130" y="73" font-size="16" fill="#1f2933" text-anchor="middle">WhatsApp (your phone)</text>
+
+  <rect x="360" y="40" width="200" height="56" rx="6" fill="#f4f6f8" stroke="#8a96a3" stroke-width="1.5"/>
+  <text x="460" y="73" font-size="16" fill="#1f2933" text-anchor="middle">walite-core</text>
+
+  <rect x="640" y="40" width="220" height="56" rx="6" fill="#f4f6f8" stroke="#8a96a3" stroke-width="1.5"/>
+  <text x="750" y="73" font-size="16" fill="#1f2933" text-anchor="middle">Telegram servers</text>
+
+  <rect x="200" y="150" width="580" height="80" rx="6" fill="#e8f0f8" stroke="#6f8fb3" stroke-width="1.5"/>
+  <text x="490" y="196" font-size="17" fill="#1f2933" text-anchor="middle">WhatsApp chats appear inside Telegram for Mac</text>
+
+  <rect x="480" y="262" width="300" height="50" rx="6" fill="#f4f6f8" stroke="#8a96a3" stroke-width="1.5"/>
+  <text x="630" y="292" font-size="16" fill="#1f2933" text-anchor="middle">AI agent (via walite-mcp)</text>
+
+  <line x1="230" y1="68" x2="358" y2="68" stroke="#5b6670" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="295" y="60" font-size="13" fill="#5b6670" text-anchor="middle">linked device</text>
+
+  <line x1="460" y1="96" x2="460" y2="148" stroke="#5b6670" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="472" y="128" font-size="13" fill="#5b6670" text-anchor="start">stdio JSON</text>
+
+  <line x1="750" y1="96" x2="750" y2="148" stroke="#5b6670" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="630" y1="230" x2="630" y2="260" stroke="#5b6670" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="642" y="250" font-size="13" fill="#5b6670" text-anchor="start">read-only, chats you allow</text>
+
+  <text x="450" y="340" font-size="15" fill="#1f2933" text-anchor="middle">Your WhatsApp lives in your Telegram app. Nothing passes through Telegram's servers.</text>
+</svg>

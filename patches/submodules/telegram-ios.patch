@@ -1,0 +1,713 @@
+diff --git a/submodules/MetalEngine/Package.swift b/submodules/MetalEngine/Package.swift
+index 85b28b7..ec38388 100644
+--- a/submodules/MetalEngine/Package.swift
++++ b/submodules/MetalEngine/Package.swift
+@@ -25,7 +25,6 @@ let package = Package(
+             name: "MetalEngine",
+             dependencies: [.product(name: "ShelfPack", package: "ShelfPack", condition: nil),
+                            .product(name: "TGUIKit", package: "TGUIKit", condition: nil)],
+-            path: "Sources/",
+-            resources: [.copy("MetalEngineShaders.metal")]),
++            path: "Sources/"),
+     ]
+ )
+diff --git a/submodules/TelegramCore/Package.swift b/submodules/TelegramCore/Package.swift
+index 522a92d..183cd4f 100644
+--- a/submodules/TelegramCore/Package.swift
++++ b/submodules/TelegramCore/Package.swift
+@@ -50,7 +50,12 @@ let package = Package(
+                            .product(name: "EncryptionProvider", package: "EncryptionProvider", condition: nil),
+                            .product(name: "MediaPreuploadRegistry", package: "MediaPreuploadRegistry", condition: nil)],
+             path: "Sources",
+-            swiftSettings: [.unsafeFlags(["-warnings-as-errors"])]),
++            swiftSettings: [
++                .unsafeFlags([
++                    "-warnings-as-errors",
++                    "-Wwarning", "ImplicitStrongCapture"
++                ])
++            ]),
+         .testTarget(
+             name: "TelegramCoreTests",
+             dependencies: ["TelegramCore"],
+diff --git a/submodules/TelegramCore/Sources/Account/Account.swift b/submodules/TelegramCore/Sources/Account/Account.swift
+index af6b607..0173215 100644
+--- a/submodules/TelegramCore/Sources/Account/Account.swift
++++ b/submodules/TelegramCore/Sources/Account/Account.swift
+@@ -1748,7 +1748,21 @@ public class Account {
+     public func acquireLocalInputActivity(peerId: PeerActivitySpace, activity: PeerInputActivity) -> Disposable {
+         return self.localInputActivityManager.acquireActivity(chatPeerId: peerId, peerId: self.peerId, activity: activity)
+     }
+-    
++
++    public func injectWhatsAppInputActivity(chatPeerId: PeerId, peerId: PeerId, activity: PeerInputActivity, isPresent: Bool) {
++        guard chatPeerId.isWhatsApp else {
++            return
++        }
++        self.peerInputActivityManager.transaction { manager in
++            let space = PeerActivitySpace(peerId: chatPeerId, category: .global)
++            if isPresent {
++                manager.addActivity(chatPeerId: space, peerId: peerId, activity: activity)
++            } else {
++                manager.removeActivity(chatPeerId: space, peerId: peerId, activity: activity)
++            }
++        }
++    }
++
+     public func addUpdates(serializedData: Data) -> Void {
+         /*if let object = Api.parse(Buffer(data: serializedData)) {
+             self.stateManager.addUpdates()
+diff --git a/submodules/TelegramCore/Sources/ApiUtils/ApiUtils.swift b/submodules/TelegramCore/Sources/ApiUtils/ApiUtils.swift
+index 5bb7052..6d84b03 100644
+--- a/submodules/TelegramCore/Sources/ApiUtils/ApiUtils.swift
++++ b/submodules/TelegramCore/Sources/ApiUtils/ApiUtils.swift
+@@ -50,6 +50,9 @@ extension PeerReference {
+ }
+ 
+ func forceApiInputPeer(_ peer: Peer) -> Api.InputPeer? {
++    if peer.id.isWhatsApp {
++        return nil
++    }
+     switch peer {
+     case let user as TelegramUser:
+         return Api.InputPeer.inputPeerUser(.init(userId: user.id.id._internalGetInt64Value(), accessHash: user.accessHash?.value ?? 0))
+@@ -73,6 +76,9 @@ func forceApiInputPeer(_ peer: Peer) -> Api.InputPeer? {
+ }
+ 
+ func apiInputPeer(_ peer: Peer) -> Api.InputPeer? {
++    if peer.id.isWhatsApp {
++        return nil
++    }
+     switch peer {
+     case let user as TelegramUser where user.accessHash != nil:
+         return Api.InputPeer.inputPeerUser(.init(userId: user.id.id._internalGetInt64Value(), accessHash: user.accessHash!.value))
+@@ -109,6 +115,9 @@ private func apiInputPeerFromSourceMessage(_ sourceMessageId: MessageId?, transa
+ }
+ 
+ func apiInputPeer(_ peer: Peer, sourceMessageId: MessageId?, transaction: Transaction) -> Api.InputPeer? {
++    if peer.id.isWhatsApp {
++        return nil
++    }
+     switch peer {
+     case let user as TelegramUser:
+         if let accessHash = user.accessHash {
+@@ -166,6 +175,9 @@ func apiInputPeer(_ peer: Peer, sourceMessageId: MessageId?, transaction: Transa
+ }
+ 
+ func apiInputPeerOrSelf(_ peer: Peer, accountPeerId: PeerId) -> Api.InputPeer? {
++    if peer.id.isWhatsApp {
++        return nil
++    }
+     if peer.id == accountPeerId {
+         return .inputPeerSelf
+     }
+@@ -177,6 +189,9 @@ func peerIdFromApiCommunityId(_ communityId: Int64) -> PeerId {
+ }
+ 
+ func apiInputChannel(_ peer: Peer) -> Api.InputChannel? {
++    if peer.id.isWhatsApp {
++        return nil
++    }
+     if let channel = peer as? TelegramChannel, let accessHash = channel.accessHash {
+         return Api.InputChannel.inputChannel(.init(channelId: channel.id.id._internalGetInt64Value(), accessHash: accessHash.value))
+     } else if let community = peer as? TelegramCommunity, let accessHash = community.accessHash {
+@@ -187,6 +202,9 @@ func apiInputChannel(_ peer: Peer) -> Api.InputChannel? {
+ }
+ 
+ func apiInputDialogPeer(_ peer: Peer) -> Api.InputDialogPeer? {
++    if peer.id.isWhatsApp {
++        return nil
++    }
+     if peer is TelegramCommunity {
+         guard let inputChannel = apiInputChannel(peer) else {
+             return nil
+@@ -200,6 +218,9 @@ func apiInputDialogPeer(_ peer: Peer) -> Api.InputDialogPeer? {
+ }
+ 
+ func apiInputChannel(_ peer: Peer, sourceMessageId: MessageId?, transaction: Transaction) -> Api.InputChannel? {
++    if peer.id.isWhatsApp {
++        return nil
++    }
+     if let channel = peer as? TelegramChannel {
+         if let accessHash = channel.accessHash {
+             switch accessHash {
+@@ -238,6 +259,9 @@ func apiInputChannel(_ peer: Peer, sourceMessageId: MessageId?, transaction: Tra
+ }
+ 
+ func apiInputUser(_ peer: Peer) -> Api.InputUser? {
++    if peer.id.isWhatsApp {
++        return nil
++    }
+     if let user = peer as? TelegramUser, let accessHash = user.accessHash {
+         return Api.InputUser.inputUser(.init(userId: user.id.id._internalGetInt64Value(), accessHash: accessHash.value))
+     } else {
+@@ -246,6 +270,9 @@ func apiInputUser(_ peer: Peer) -> Api.InputUser? {
+ }
+ 
+ func apiInputUser(_ peer: Peer, sourceMessageId: MessageId?, transaction: Transaction) -> Api.InputUser? {
++    if peer.id.isWhatsApp {
++        return nil
++    }
+     guard let user = peer as? TelegramUser else {
+         return nil
+     }
+diff --git a/submodules/TelegramCore/Sources/PendingMessages/EnqueueMessage.swift b/submodules/TelegramCore/Sources/PendingMessages/EnqueueMessage.swift
+index 9cb3108..7be9301 100644
+--- a/submodules/TelegramCore/Sources/PendingMessages/EnqueueMessage.swift
++++ b/submodules/TelegramCore/Sources/PendingMessages/EnqueueMessage.swift
+@@ -678,9 +678,11 @@ func opportunisticallyTransformMessageWithMedia(network: Network, postbox: Postb
+     |> timeout(2.0, queue: Queue.concurrentDefaultQueue(), alternate: .single(nil))
+ }
+ 
+-private func forwardedMessageToBeReuploaded(transaction: Transaction, id: MessageId) -> Message? {
++private func forwardedMessageToBeReuploaded(transaction: Transaction, id: MessageId, targetPeerId: PeerId) -> Message? {
+     if let message = transaction.getMessage(id) {
+-        if message.id.namespace != Namespaces.Message.Cloud && !Namespaces.Message.allEphemeral.contains(message.id.namespace) {
++        if message.id.peerId.isWhatsApp && !targetPeerId.isWhatsApp {
++            return message
++        } else if message.id.namespace != Namespaces.Message.Cloud && !Namespaces.Message.allEphemeral.contains(message.id.namespace) {
+             return message
+         } else {
+             return nil
+@@ -729,7 +731,7 @@ private func opportunisticallyTransformOutgoingMedia(network: Network, postbox:
+ 
+ public func enqueueMessages(account: Account, peerId: PeerId, messages: [EnqueueMessage]) -> Signal<[MessageId?], NoError> {
+     let signal: Signal<[(Bool, EnqueueMessage)], NoError>
+-    if let transformOutgoingMessageMedia = account.transformOutgoingMessageMedia {
++    if !peerId.isWhatsApp, let transformOutgoingMessageMedia = account.transformOutgoingMessageMedia {
+         signal = opportunisticallyTransformOutgoingMedia(network: account.network, postbox: account.postbox, transformOutgoingMessageMedia: transformOutgoingMessageMedia, messages: messages, userInteractive: true)
+     } else {
+         signal = .single(messages.map { (false, $0) })
+@@ -932,12 +934,16 @@ func enqueueMessages(transaction: Transaction, account: Account, peerId: PeerId,
+                     }
+                 }
+             case let .forward(sourceId, threadId, grouping, forwardAttributes, _):
+-                if let sourceMessage = forwardedMessageToBeReuploaded(transaction: transaction, id: sourceId) {
++                if let sourceMessage = forwardedMessageToBeReuploaded(transaction: transaction, id: sourceId, targetPeerId: peerId) {
+                     var mediaReference: AnyMediaReference?
+                     if sourceMessage.id.peerId.namespace == Namespaces.Peer.SecretChat {
+                         if let media = sourceMessage.media.first {
+                             mediaReference = .standalone(media: media)
+                         }
++                    } else if sourceMessage.id.peerId.isWhatsApp {
++                        if let media = sourceMessage.media.first(where: { $0 is TelegramMediaImage || $0 is TelegramMediaFile }) {
++                            mediaReference = .standalone(media: media)
++                        }
+                     }
+                     var text = sourceMessage.text
+                     var hidesCaption = false
+@@ -1058,7 +1064,7 @@ func enqueueMessages(transaction: Transaction, account: Account, peerId: PeerId,
+                     
+                     attributes.append(contentsOf: outgoingMessageAttributes(requestedAttributes: requestedAttributes, isSecretChat: peer is TelegramSecretChat, peerAutoremoveTimeout: peerAutoremoveTimeout))
+ 
+-                    if let replyToMessageId = replyToMessageId {
++                    if let replyToMessageId = replyToMessageId, replyToMessageId.messageId.peerId.isWhatsApp == peerId.isWhatsApp {
+                         var threadMessageId: MessageId?
+                         var quote = replyToMessageId.quote
+                         let isQuote = quote != nil
+diff --git a/submodules/TelegramCore/Sources/PendingMessages/RequestEditMessage.swift b/submodules/TelegramCore/Sources/PendingMessages/RequestEditMessage.swift
+index 5d93338..763192b 100644
+--- a/submodules/TelegramCore/Sources/PendingMessages/RequestEditMessage.swift
++++ b/submodules/TelegramCore/Sources/PendingMessages/RequestEditMessage.swift
+@@ -32,6 +32,20 @@ func _internal_requestEditMessage(account: Account, messageId: MessageId, text:
+ }
+ 
+ func requestEditMessage(accountPeerId: PeerId, postbox: Postbox, network: Network, stateManager: AccountStateManager, transformOutgoingMessageMedia: TransformOutgoingMessageMedia?, messageMediaPreuploadManager: MessageMediaPreuploadManager, mediaReferenceRevalidationContext: MediaReferenceRevalidationContext, messageId: MessageId, text: String, media: RequestEditMessageMedia, entities: TextEntitiesMessageAttribute?, richText: RichTextMessageAttribute?, inlineStickers: [MediaId: Media], webpagePreviewAttribute: WebpagePreviewMessageAttribute?, disableUrlPreview: Bool, scheduleInfoAttribute: OutgoingScheduleInfoMessageAttribute?, invertMediaAttribute: InvertMediaMessageAttribute?) -> Signal<RequestEditMessageResult, RequestEditMessageError> {
++    if messageId.peerId.isWhatsApp {
++        if case .update = media {
++            return .fail(.generic)
++        }
++        return (WhatsAppCoreHooks.edit?(messageId, text, entities?.entities ?? []) ?? .single(false))
++        |> castError(RequestEditMessageError.self)
++        |> mapToSignal { success -> Signal<RequestEditMessageResult, RequestEditMessageError> in
++            if success {
++                return .single(.done(true))
++            } else {
++                return .fail(.generic)
++            }
++        }
++    }
+     return requestEditMessageInternal(accountPeerId: accountPeerId, postbox: postbox, network: network, stateManager: stateManager, transformOutgoingMessageMedia: transformOutgoingMessageMedia, messageMediaPreuploadManager: messageMediaPreuploadManager, mediaReferenceRevalidationContext: mediaReferenceRevalidationContext, messageId: messageId, text: text, media: media, entities: entities, richText: richText, inlineStickers: inlineStickers, webpagePreviewAttribute: webpagePreviewAttribute, invertMediaAttribute: invertMediaAttribute, disableUrlPreview: disableUrlPreview, scheduleInfoAttribute: scheduleInfoAttribute, forceReupload: false)
+     |> `catch` { error -> Signal<RequestEditMessageResult, RequestEditMessageInternalError> in
+         if case .invalidReference = error {
+diff --git a/submodules/TelegramCore/Sources/State/AccountViewTracker.swift b/submodules/TelegramCore/Sources/State/AccountViewTracker.swift
+index a58b7b8..12459e5 100644
+--- a/submodules/TelegramCore/Sources/State/AccountViewTracker.swift
++++ b/submodules/TelegramCore/Sources/State/AccountViewTracker.swift
+@@ -707,6 +707,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func updateViewCountForMessageIds(messageIds: Set<MessageId>, clientId: Int32) {
++        let messageIds = messageIds.filter { !$0.peerId.isWhatsApp }
+         self.queue.async { [self] in
+             var addedMessageIds: [MessageId] = []
+             let updatedState = ViewCountContextState(timestamp: Int32(CFAbsoluteTimeGetCurrent()), clientId: clientId, result: nil)
+@@ -849,6 +850,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func updateReactionsForMessageIds(messageIds: Set<MessageId>, force: Bool = false) {
++        let messageIds = messageIds.filter { !$0.peerId.isWhatsApp }
+         self.queue.async { [self] in
+             var addedMessageIds: [MessageId] = []
+             let timestamp = Int32(CFAbsoluteTimeGetCurrent())
+@@ -951,6 +953,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func updateSeenLiveLocationForMessageIds(messageIds: Set<MessageId>) {
++        let messageIds = messageIds.filter { !$0.peerId.isWhatsApp }
+         self.queue.async { [self] in
+             var addedMessageIds: [MessageId] = []
+             let timestamp = Int32(CFAbsoluteTimeGetCurrent())
+@@ -1007,6 +1010,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func updatedExtendedMediaForMessageIds(messageIds: Set<MessageId>) {
++        let messageIds = messageIds.filter { !$0.peerId.isWhatsApp }
+         self.queue.async { [self] in
+             var addedMessageIds: [MessageId] = []
+             let timestamp = Int32(CFAbsoluteTimeGetCurrent())
+@@ -1060,6 +1064,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func updateUnsupportedMediaForMessageIds(messageIds: Set<MessageAndThreadId>) {
++        let messageIds = messageIds.filter { !$0.messageId.peerId.isWhatsApp }
+         self.queue.async { [self] in
+             var addedMessageIds: [MessageAndThreadId] = []
+             let timestamp = Int32(CFAbsoluteTimeGetCurrent())
+@@ -1161,6 +1166,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func refreshSecretMediaMediaForMessageIds(messageIds: Set<MessageId>) {
++        let messageIds = messageIds.filter { !$0.peerId.isWhatsApp }
+         self.queue.async { [self] in
+             var addedMessageIds: [MessageId] = []
+             let timestamp = Int32(CFAbsoluteTimeGetCurrent())
+@@ -1254,6 +1260,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func refreshStoriesForMessageIds(messageIds: Set<MessageId>) {
++        let messageIds = messageIds.filter { !$0.peerId.isWhatsApp }
+         self.queue.async { [self] in
+             var addedMessageIds: [MessageId] = []
+             let timestamp = Int32(CFAbsoluteTimeGetCurrent())
+@@ -1334,6 +1341,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func refreshInlineGroupCallsForMessageIds(messageIds: Set<MessageId>) {
++        let messageIds = messageIds.filter { !$0.peerId.isWhatsApp }
+         self.queue.async { [self] in
+             var addedMessageIds: [MessageId] = []
+             let timestamp = Int32(CFAbsoluteTimeGetCurrent())
+@@ -1398,6 +1406,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func refreshStoryStatsForPeerIds(peerIds: [PeerId]) {
++        let peerIds = peerIds.filter { !$0.isWhatsApp }
+         self.queue.async {
+             self.pendingRefreshStoriesForPeerIds.append(contentsOf: peerIds)
+             
+@@ -1438,7 +1447,7 @@ public final class AccountViewTracker {
+                 if let account = self.account {
+                     let signal = account.postbox.transaction { transaction -> [(PeerId, Api.InputPeer)] in
+                         return addedPeerIds.compactMap { id -> (PeerId, Api.InputPeer)? in
+-                            if let user = transaction.getPeer(id).flatMap(apiInputPeer) {
++                            if !id.isWhatsApp, let user = transaction.getPeer(id).flatMap(apiInputPeer) {
+                                 return (id, user)
+                             } else {
+                                 return nil
+@@ -1500,6 +1509,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func refreshCanSendMessagesForPeerIds(peerIds: [PeerId]) {
++        let peerIds = peerIds.filter { !$0.isWhatsApp }
+         self.queue.async {
+             self.pendingRefreshCanSendMessagesForPeerIds.append(contentsOf: peerIds)
+             
+@@ -1540,7 +1550,7 @@ public final class AccountViewTracker {
+                 if let account = self.account {
+                     let signal = account.postbox.transaction { transaction -> [(PeerId, Api.InputUser)] in
+                         return addedPeerIds.compactMap { id -> (PeerId, Api.InputUser)? in
+-                            if let user = transaction.getPeer(id).flatMap(apiInputUser) {
++                            if !id.isWhatsApp, let user = transaction.getPeer(id).flatMap(apiInputUser) {
+                                 return (id, user)
+                             } else {
+                                 return nil
+@@ -1613,6 +1623,9 @@ public final class AccountViewTracker {
+     }
+     
+     public func updateMarkAllMentionsSeen(peerId: PeerId, threadId: Int64?) {
++        if peerId.isWhatsApp {
++            return
++        }
+         self.queue.async {
+             guard let account = self.account else {
+                 return
+@@ -1653,6 +1666,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func updateMarkMentionsSeenForMessageIds(messageIds: Set<MessageId>) {
++        let messageIds = messageIds.filter { !$0.peerId.isWhatsApp }
+         self.queue.async {
+             var addedMessageIds: [MessageId] = []
+             for messageId in messageIds {
+@@ -1696,6 +1710,9 @@ public final class AccountViewTracker {
+     }
+     
+     public func updateMarkAllReactionsAndPollVotesSeen(peerId: PeerId, threadId: Int64?) {
++        if peerId.isWhatsApp {
++            return
++        }
+         self.queue.async {
+             guard let account = self.account else {
+                 return
+@@ -1756,6 +1773,7 @@ public final class AccountViewTracker {
+     }
+     
+     public func updateMarkReactionsAndVotesSeenForMessageIds(messageIds: Set<MessageId>) {
++        let messageIds = messageIds.filter { !$0.peerId.isWhatsApp }
+         self.queue.async {
+             let addedMessageIds: [MessageId] = Array(messageIds)
+             if !addedMessageIds.isEmpty {
+@@ -1799,6 +1817,9 @@ public final class AccountViewTracker {
+     }
+     
+     public func forceUpdateCachedPeerData(peerId: PeerId) {
++        if peerId.isWhatsApp {
++            return
++        }
+         self.queue.async { [self] in
+             let context: PeerCachedDataContext
+             if let existingContext = self.cachedDataContexts[peerId] {
+diff --git a/submodules/TelegramCore/Sources/State/ManagedCloudChatRemoveMessagesOperations.swift b/submodules/TelegramCore/Sources/State/ManagedCloudChatRemoveMessagesOperations.swift
+index 3540a3f..56b69a9 100644
+--- a/submodules/TelegramCore/Sources/State/ManagedCloudChatRemoveMessagesOperations.swift
++++ b/submodules/TelegramCore/Sources/State/ManagedCloudChatRemoveMessagesOperations.swift
+@@ -94,7 +94,7 @@ func managedCloudChatRemoveMessagesOperations(postbox: Postbox, network: Network
+                                 return .complete()
+                             }
+                         } else if let operation = entry.contents as? CloudChatClearHistoryOperation {
+-                            if let peer = transaction.getPeer(entry.peerId) {
++                            if !entry.peerId.isWhatsApp, let peer = transaction.getPeer(entry.peerId) {
+                                 return _internal_clearHistory(transaction: transaction, postbox: postbox, network: network, stateManager: stateManager, peer: peer, operation: operation)
+                             } else {
+                                 return .complete()
+@@ -126,6 +126,9 @@ func managedCloudChatRemoveMessagesOperations(postbox: Postbox, network: Network
+ }
+ 
+ private func removeMessages(postbox: Postbox, network: Network, stateManager: AccountStateManager, peer: Peer, operation: CloudChatRemoveMessagesOperation) -> Signal<Void, NoError> {
++    if peer.id.isWhatsApp {
++        return .complete()
++    }
+     var isScheduled = false
+     var isQuickReply = false
+     for id in operation.messageIds {
+@@ -257,6 +260,9 @@ private func removeMessages(postbox: Postbox, network: Network, stateManager: Ac
+ }
+ 
+ private func removeChat(transaction: Transaction, postbox: Postbox, network: Network, stateManager: AccountStateManager, peer: Peer, operation: CloudChatRemoveChatOperation) -> Signal<Void, NoError> {
++    if peer.id.isWhatsApp {
++        return .complete()
++    }
+     if peer.id.namespace == Namespaces.Peer.CloudChannel {
+         if let inputChannel = apiInputChannel(peer) {
+             let signal: Signal<Api.Updates, MTRpcError>
+diff --git a/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift b/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
+index e8e0887..a88d45b 100644
+--- a/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
++++ b/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
+@@ -175,6 +175,10 @@ private func requestActivity(postbox: Postbox, network: Network, accountPeerId:
+                 }
+             }
+             
++            if peer.id.isWhatsApp {
++                return .complete()
++            }
++            
+             if let inputPeer = apiInputPeer(peer) {
+                 var flags: Int32 = 0
+                 let topMessageId = threadId.flatMap { Int32(clamping: $0) }
+diff --git a/submodules/TelegramCore/Sources/State/ManagedSynchronizeChatInputStateOperations.swift b/submodules/TelegramCore/Sources/State/ManagedSynchronizeChatInputStateOperations.swift
+index 9ea9954..07f11be 100644
+--- a/submodules/TelegramCore/Sources/State/ManagedSynchronizeChatInputStateOperations.swift
++++ b/submodules/TelegramCore/Sources/State/ManagedSynchronizeChatInputStateOperations.swift
+@@ -151,6 +151,9 @@ func managedSynchronizeChatInputStateOperations(postbox: Postbox, network: Netwo
+ }
+ 
+ private func synchronizeChatInputState(transaction: Transaction, postbox: Postbox, network: Network, messageMediaPreuploadManager: MessageMediaPreuploadManager, auxiliaryMethods: AccountAuxiliaryMethods, helper: Atomic<ManagedSynchronizeChatInputStateOperationsHelper>, peerId: PeerId, threadId: Int64?, operation: SynchronizeChatInputStateOperation) -> Signal<Void, NoError> {
++    if peerId.isWhatsApp {
++        return .complete()
++    }
+     var inputState: SynchronizeableChatInputState?
+     let peerChatInterfaceState: StoredPeerChatInterfaceState?
+     if let threadId {
+diff --git a/submodules/TelegramCore/Sources/State/ManagedSynchronizeGroupedPeersOperations.swift b/submodules/TelegramCore/Sources/State/ManagedSynchronizeGroupedPeersOperations.swift
+index 9dba936..dcfd2cd 100644
+--- a/submodules/TelegramCore/Sources/State/ManagedSynchronizeGroupedPeersOperations.swift
++++ b/submodules/TelegramCore/Sources/State/ManagedSynchronizeGroupedPeersOperations.swift
+@@ -133,6 +133,9 @@ private func synchronizeGroupedPeers(transaction: Transaction, postbox: Postbox,
+     }
+     var folderPeers: [Api.InputFolderPeer] = []
+     for operation in operations {
++        if operation.peerId.isWhatsApp {
++            continue
++        }
+         if let inputPeer = transaction.getPeer(operation.peerId).flatMap(apiInputPeer) {
+             folderPeers.append(.inputFolderPeer(.init(peer: inputPeer, folderId: operation.groupId.rawValue)))
+         }
+diff --git a/submodules/TelegramCore/Sources/State/ManagedSynchronizePinnedChatsOperations.swift b/submodules/TelegramCore/Sources/State/ManagedSynchronizePinnedChatsOperations.swift
+index 90b23e6..09be4d7 100644
+--- a/submodules/TelegramCore/Sources/State/ManagedSynchronizePinnedChatsOperations.swift
++++ b/submodules/TelegramCore/Sources/State/ManagedSynchronizePinnedChatsOperations.swift
+@@ -117,14 +117,14 @@ private func synchronizePinnedChats(transaction: Transaction, postbox: Postbox,
+     let initialRemoteItemIdsWithoutSecretChats = initialRemoteItemIds.filter { item in
+         switch item {
+             case let .peer(peerId):
+-                return peerId.namespace != Namespaces.Peer.SecretChat
++                return peerId.namespace != Namespaces.Peer.SecretChat && !peerId.isWhatsApp
+         }
+     }
+     let localItemIds = transaction.getPinnedItemIds(groupId: groupId)
+     let localItemIdsWithoutSecretChats = localItemIds.filter { item in
+         switch item {
+             case let .peer(peerId):
+-                return peerId.namespace != Namespaces.Peer.SecretChat
++                return peerId.namespace != Namespaces.Peer.SecretChat && !peerId.isWhatsApp
+         }
+     }
+     
+diff --git a/submodules/TelegramCore/Sources/State/MessageReactions.swift b/submodules/TelegramCore/Sources/State/MessageReactions.swift
+index b1a5ae4..97dc37b 100644
+--- a/submodules/TelegramCore/Sources/State/MessageReactions.swift
++++ b/submodules/TelegramCore/Sources/State/MessageReactions.swift
+@@ -22,6 +22,31 @@ public enum UpdateMessageReaction {
+ }
+ 
+ public func updateMessageReactionsInteractively(account: Account, messageIds: [MessageId], reactions: [UpdateMessageReaction], isLarge: Bool, storeAsRecentlyUsed: Bool, add: Bool = false) -> Signal<Never, NoError> {
++    let whatsAppMessageIds = messageIds.filter { $0.peerId.isWhatsApp }
++    if !whatsAppMessageIds.isEmpty {
++        let builtinReaction = reactions.lazy.compactMap { reaction -> String? in
++            if case let .builtin(value) = reaction {
++                return value
++            } else {
++                return nil
++            }
++        }.first
++        let emoji: String?
++        if reactions.isEmpty {
++            emoji = ""
++        } else {
++            emoji = builtinReaction
++        }
++        return Signal { subscriber in
++            if let emoji, let react = WhatsAppCoreHooks.react {
++                for messageId in whatsAppMessageIds {
++                    react(messageId, emoji)
++                }
++            }
++            subscriber.putCompletion()
++            return EmptyDisposable
++        }
++    }
+     return account.postbox.transaction { transaction -> Void in
+         guard let chatPeerId = messageIds.first?.peerId else {
+             return
+diff --git a/submodules/TelegramCore/Sources/State/PendingMessageManager.swift b/submodules/TelegramCore/Sources/State/PendingMessageManager.swift
+index a5cf2d9..17cfe62 100644
+--- a/submodules/TelegramCore/Sources/State/PendingMessageManager.swift
++++ b/submodules/TelegramCore/Sources/State/PendingMessageManager.swift
+@@ -598,6 +598,19 @@ public final class PendingMessageManager {
+     private func beginSendingMessages(_ ids: [MessageId]) {
+         assert(self.queue.isCurrent())
+         
++        let whatsAppIds = ids.filter { $0.peerId.isWhatsApp }
++        if !whatsAppIds.isEmpty {
++            if let sendWhatsAppMessages = WhatsAppCoreHooks.sendMessages {
++                sendWhatsAppMessages(self.postbox, whatsAppIds)
++            } else {
++                let _ = failMessages(postbox: self.postbox, ids: whatsAppIds).start()
++            }
++        }
++        let ids = ids.filter { !$0.peerId.isWhatsApp }
++        if ids.isEmpty {
++            return
++        }
++        
+         for id in ids.sorted() {
+             let messageContext: PendingMessageContext
+             if let current = self.messageContexts[id] {
+diff --git a/submodules/TelegramCore/Sources/State/ResetState.swift b/submodules/TelegramCore/Sources/State/ResetState.swift
+index e7f2209..8446536 100644
+--- a/submodules/TelegramCore/Sources/State/ResetState.swift
++++ b/submodules/TelegramCore/Sources/State/ResetState.swift
+@@ -16,6 +16,9 @@ func _internal_resetAccountState(postbox: Postbox, network: Network, accountPeer
+             }
+             return withResolvedAssociatedMessages(postbox: postbox, source: .network(network), accountPeerId: accountPeerId, parsedPeers: fetchedChats.peers, storeMessages: fetchedChats.storeMessages, resolveThreads: false, { transaction, additionalPeers, additionalMessages -> Void in
+                 for peerId in transaction.chatListGetAllPeerIds() {
++                    if peerId.isWhatsApp {
++                        continue
++                    }
+                     if peerId.namespace != Namespaces.Peer.SecretChat {
+                         transaction.updatePeerChatListInclusion(peerId, inclusion: .notIncluded)
+                     }
+diff --git a/submodules/TelegramCore/Sources/State/SynchronizeGroupedPeersOperation.swift b/submodules/TelegramCore/Sources/State/SynchronizeGroupedPeersOperation.swift
+index e9c7ec2..0057819 100644
+--- a/submodules/TelegramCore/Sources/State/SynchronizeGroupedPeersOperation.swift
++++ b/submodules/TelegramCore/Sources/State/SynchronizeGroupedPeersOperation.swift
+@@ -20,7 +20,7 @@ func _internal_updatePeerGroupIdInteractively(transaction: Transaction, peerId:
+     }
+     if initialInclusion != updatedInclusion {
+         transaction.updatePeerChatListInclusion(peerId, inclusion: updatedInclusion)
+-        if peerId.namespace != Namespaces.Peer.SecretChat {
++        if peerId.namespace != Namespaces.Peer.SecretChat && !peerId.isWhatsApp {
+             addSynchronizeGroupedPeersOperation(transaction: transaction, peerId: peerId, groupId: groupId)
+         }
+     }
+diff --git a/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift b/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
+index b2e6589..52fe398 100644
+--- a/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
++++ b/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
+@@ -183,7 +183,7 @@ func localReadMarkIsAheadOfServer(localMaxIncomingReadId: MessageId.Id, serverMa
+ }
+ 
+ private func validatePeerReadState(network: Network, postbox: Postbox, stateManager: AccountStateManager, peerId: PeerId) -> Signal<Never, PeerReadStateValidationError> {
+-    if peerId.namespace == Namespaces.Peer.SecretChat {
++    if peerId.namespace == Namespaces.Peer.SecretChat || peerId.isWhatsApp {
+         // A secret chat has no Api.InputPeer, so there is no dialog to read an authoritative
+         // read state from: every step below fails at inputPeer and asks to retry, forever.
+         // Treat it like a peer the server reports no dialog for, which is already confirmed
+@@ -252,6 +252,12 @@ private func validatePeerReadState(network: Network, postbox: Postbox, stateMana
+ }
+ 
+ private func pushPeerReadState(network: Network, postbox: Postbox, stateManager: AccountStateManager, peerId: PeerId, readState: PeerReadState) -> Signal<PeerReadState, PeerReadStateValidationError> {
++    if peerId.isWhatsApp {
++        if !readState.markedUnread && readState.count == 0 {
++            WhatsAppCoreHooks.markRead?(peerId)
++        }
++        return .single(readState)
++    }
+     if peerId.namespace == Namespaces.Peer.SecretChat {
+         // Decide whether a request is needed before looking the peer up: inputSecretChat goes
+         // through loadedPeerWithId, which never emits when the peer row is missing and fails
+diff --git a/submodules/TelegramCore/Sources/SyncCore/SyncCore_Namespaces.swift b/submodules/TelegramCore/Sources/SyncCore/SyncCore_Namespaces.swift
+index 50e467d..89a5867 100644
+--- a/submodules/TelegramCore/Sources/SyncCore/SyncCore_Namespaces.swift
++++ b/submodules/TelegramCore/Sources/SyncCore/SyncCore_Namespaces.swift
+@@ -54,6 +54,9 @@ public struct Namespaces {
+         public static let CloudGroup = PeerId.Namespace._internalFromInt32Value(1)
+         public static let CloudChannel = PeerId.Namespace._internalFromInt32Value(2)
+         public static let SecretChat = PeerId.Namespace._internalFromInt32Value(3)
++        public static let WhatsAppUser = PeerId.Namespace._internalFromInt32Value(4)
++        public static let WhatsAppGroup = PeerId.Namespace._internalFromInt32Value(5)
++        public static let WhatsAppThread = PeerId.Namespace._internalFromInt32Value(6)
+         public static let Empty = PeerId.Namespace.max
+     }
+     
+@@ -737,3 +740,13 @@ public func applicationSpecificItemCacheCollectionId(_ value: Int8) -> Int8 {
+ public func applicationSpecificOrderedItemListCollectionId(_ value: Int32) -> Int32 {
+     return 1000 + value
+ }
++
++public extension PeerId {
++    var isWhatsApp: Bool {
++        return self.namespace == Namespaces.Peer.WhatsAppUser || self.namespace == Namespaces.Peer.WhatsAppGroup || self.namespace == Namespaces.Peer.WhatsAppThread
++    }
++    
++    var isWhatsAppThread: Bool {
++        return self.namespace == Namespaces.Peer.WhatsAppThread
++    }
++}
+diff --git a/submodules/TelegramCore/Sources/SyncCore/SyncCore_PeerReference.swift b/submodules/TelegramCore/Sources/SyncCore/SyncCore_PeerReference.swift
+index 1f067c9..543c407 100644
+--- a/submodules/TelegramCore/Sources/SyncCore/SyncCore_PeerReference.swift
++++ b/submodules/TelegramCore/Sources/SyncCore/SyncCore_PeerReference.swift
+@@ -56,6 +56,9 @@ public enum PeerReference: PostboxCoding, Hashable, Equatable {
+     }
+     
+     public init?(_ peer: Peer) {
++        if peer.id.isWhatsApp {
++            return nil
++        }
+         switch peer {
+             case let user as TelegramUser:
+                 if let accessHash = user.accessHash {
+diff --git a/submodules/TelegramCore/Sources/SyncCore/WhatsAppCoreHooks.swift b/submodules/TelegramCore/Sources/SyncCore/WhatsAppCoreHooks.swift
+new file mode 100644
+index 0000000..c6693ca
+--- /dev/null
++++ b/submodules/TelegramCore/Sources/SyncCore/WhatsAppCoreHooks.swift
+@@ -0,0 +1,10 @@
++import Foundation
++import Postbox
++import SwiftSignalKit
++
++public enum WhatsAppCoreHooks {
++    public static var sendMessages: ((Postbox, [MessageId]) -> Void)?
++    public static var react: ((MessageId, String) -> Void)?
++    public static var edit: ((MessageId, String, [MessageTextEntity]) -> Signal<Bool, NoError>)?
++    public static var markRead: ((PeerId) -> Void)?
++}
+diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Messages/SearchMessages.swift b/submodules/TelegramCore/Sources/TelegramEngine/Messages/SearchMessages.swift
+index d16a100..3cae058 100644
+--- a/submodules/TelegramCore/Sources/TelegramEngine/Messages/SearchMessages.swift
++++ b/submodules/TelegramCore/Sources/TelegramEngine/Messages/SearchMessages.swift
+@@ -687,6 +687,8 @@ func _internal_downloadMessage(accountPeerId: PeerId, postbox: Postbox, network:
+     } |> mapToSignal { message in
+         if let _ = message {
+             return .single(message)
++        } else if messageId.peerId.isWhatsApp {
++            return .single(nil)
+         } else {
+             return postbox.loadedPeerWithId(messageId.peerId)
+             |> mapToSignal { peer -> Signal<Message?, NoError> in
+@@ -1041,6 +1043,9 @@ public enum UpdatedRemotePeerError {
+ }
+ 
+ func _internal_updatedRemotePeer(accountPeerId: PeerId, postbox: Postbox, network: Network, peer: PeerReference) -> Signal<Peer, UpdatedRemotePeerError> {
++    if peer.id.isWhatsApp {
++        return .fail(.generic)
++    }
+     if let inputUser = peer.inputUser {
+         return network.request(Api.functions.users.getUsers(id: [inputUser]))
+         |> mapError { _ -> UpdatedRemotePeerError in
+diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Peers/RemovePeerChat.swift b/submodules/TelegramCore/Sources/TelegramEngine/Peers/RemovePeerChat.swift
+index 4c4d653..d46a2ea 100644
+--- a/submodules/TelegramCore/Sources/TelegramEngine/Peers/RemovePeerChat.swift
++++ b/submodules/TelegramCore/Sources/TelegramEngine/Peers/RemovePeerChat.swift
+@@ -63,7 +63,9 @@ func _internal_removePeerChat(account: Account, transaction: Transaction, mediaB
+         transaction.updatePeerChatListInclusion(peerId, inclusion: .notIncluded)
+         transaction.removeOrderedItemListItem(collectionId: Namespaces.OrderedItemList.RecentlySearchedPeerIds, itemId: RecentPeerItemId(peerId).rawValue)
+     } else {
+-        cloudChatAddRemoveChatOperation(transaction: transaction, peerId: peerId, reportChatSpam: reportChatSpam, deleteGloballyIfPossible: deleteGloballyIfPossible)
++        if !peerId.isWhatsApp {
++            cloudChatAddRemoveChatOperation(transaction: transaction, peerId: peerId, reportChatSpam: reportChatSpam, deleteGloballyIfPossible: deleteGloballyIfPossible)
++        }
+         if peerId.namespace == Namespaces.Peer.CloudUser  {
+             transaction.updatePeerChatListInclusion(peerId, inclusion: .notIncluded)
+             _internal_clearHistory(transaction: transaction, mediaBox: mediaBox, peerId: peerId, threadId: nil, namespaces: .all)
+diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Peers/UpdateCachedPeerData.swift b/submodules/TelegramCore/Sources/TelegramEngine/Peers/UpdateCachedPeerData.swift
+index 3f119b4..f2f4643 100644
+--- a/submodules/TelegramCore/Sources/TelegramEngine/Peers/UpdateCachedPeerData.swift
++++ b/submodules/TelegramCore/Sources/TelegramEngine/Peers/UpdateCachedPeerData.swift
+@@ -59,6 +59,10 @@ func fetchAndUpdateSupplementalCachedPeerData(peerId rawPeerId: PeerId, accountP
+                 }
+             }
+             
++            if peer.id.isWhatsApp {
++                return .single(false)
++            }
++            
+             if peer.id.namespace == Namespaces.Peer.SecretChat {
+                 return postbox.transaction { transaction -> Bool in
+                     var peerStatusSettings: PeerStatusSettings
+diff --git a/submodules/TelegramCore/Sources/UpdatePeers.swift b/submodules/TelegramCore/Sources/UpdatePeers.swift
+index d90af5f..ae816d5 100644
+--- a/submodules/TelegramCore/Sources/UpdatePeers.swift
++++ b/submodules/TelegramCore/Sources/UpdatePeers.swift
+@@ -444,6 +444,8 @@ public func updatePeersCustom(transaction: Transaction, peers: [Peer], update: (
+                 } else {
+                     assertionFailure()
+                 }
++            case Namespaces.Peer.WhatsAppUser, Namespaces.Peer.WhatsAppGroup:
++                break
+             default:
+                 assertionFailure()
+                 break

@@ -1,0 +1,58 @@
+diff --git a/Sparkle.xcodeproj/project.pbxproj b/Sparkle.xcodeproj/project.pbxproj
+index fa03188..6a27354 100644
+--- a/Sparkle.xcodeproj/project.pbxproj
++++ b/Sparkle.xcodeproj/project.pbxproj
+@@ -2542,7 +2542,7 @@
+ 				ENABLE_HARDENED_RUNTIME = YES;
+ 				ENABLE_NS_ASSERTIONS = NO;
+ 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/Frameworks";
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				SDKROOT = macosx;
+ 				SWIFT_VERSION = 3.0;
+ 			};
+@@ -2576,7 +2576,7 @@
+ 				CODE_SIGN_IDENTITY = "";
+ 				DEVELOPMENT_TEAM = 6N38VWS5BX;
+ 				ENABLE_HARDENED_RUNTIME = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+ 				SDKROOT = macosx;
+ 			};
+@@ -2615,7 +2615,7 @@
+ 				DEVELOPMENT_TEAM = 6N38VWS5BX;
+ 				ENABLE_HARDENED_RUNTIME = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 			};
+@@ -2667,7 +2667,7 @@
+ 				ENABLE_NS_ASSERTIONS = YES;
+ 				GCC_OPTIMIZATION_LEVEL = 0;
+ 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/Frameworks";
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				ONLY_ACTIVE_ARCH = YES;
+ 				SDKROOT = macosx;
+ 				SWIFT_VERSION = 3.0;
+@@ -2702,7 +2702,7 @@
+ 				CODE_SIGN_IDENTITY = "";
+ 				DEVELOPMENT_TEAM = 6N38VWS5BX;
+ 				ENABLE_HARDENED_RUNTIME = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+ 				SDKROOT = macosx;
+ 			};
+@@ -2741,7 +2741,7 @@
+ 				DEVELOPMENT_TEAM = 6N38VWS5BX;
+ 				ENABLE_HARDENED_RUNTIME = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				MACOSX_DEPLOYMENT_TARGET = 10.13;
++				MACOSX_DEPLOYMENT_TARGET = 12.0;
+ 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 			};
